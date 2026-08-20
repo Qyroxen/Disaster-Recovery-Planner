@@ -6,7 +6,7 @@ Thank you for your interest in contributing! 🎉
 
 ### 1. Fork the Repository
 ```bash
-git clone https://github.com/Qyroxen/Disaster-Recovery-Planner.git
+git clone https://github.com/AetherCodeHQ/Disaster-Recovery-Planner.git
 cd Disaster-Recovery-Planner
 ```
 

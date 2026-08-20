@@ -7,7 +7,7 @@
 ![Lint](https://img.shields.io/badge/GolangCI--Lint-Passing-00ADD8?style=for-the-badge)
 ![Dependabot](https://img.shields.io/badge/Dependabot-Enabled-025E9C?style=for-the-badge&logo=dependabot&logoColor=white)
 
-> Disaster-Recovery-Planner - Open source tool by Qyroxen
+> Disaster-Recovery-Planner - Open source tool by AetherCodeHQ
 
 `cli` `devops` `disaster-recovery` `golang` `planning`
 
@@ -30,7 +30,7 @@
 
 ### Install from source
 ```bash
-git clone https://github.com/Qyroxen/Disaster-Recovery-Planner.git
+git clone https://github.com/AetherCodeHQ/Disaster-Recovery-Planner.git
 cd Disaster-Recovery-Planner
 go build -o Disaster-Recovery-Planner .
 ```
@@ -95,7 +95,7 @@ go build -o Disaster-Recovery-Planner .
 
 ```bash
 # Clone the repo
-git clone https://github.com/Qyroxen/Disaster-Recovery-Planner.git
+git clone https://github.com/AetherCodeHQ/Disaster-Recovery-Planner.git
 cd Disaster-Recovery-Planner
 
 # Build
@@ -123,5 +123,5 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 ---
 
 <p align="center">
-  Built with ❤️ by <a href="https://github.com/Qyroxen">AetherCode</a> • <a href="https://github.com/AetherCode-Core">AetherCode-Core</a>
+  Built with ❤️ by <a href="https://github.com/AetherCodeHQ">AetherCode</a> • <a href="https://github.com/AetherCode-Core">AetherCode-Core</a>
 </p>
