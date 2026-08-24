@@ -1,29 +1,40 @@
-
 package main
 
 import (
 	"fmt"
 	"os"
-	"path/filepath"
-	"strings"
+	"strconv"
 )
 
+type Backup struct {
+	Location string
+	RPO      int
+	RTO      int
+	Cost     float64
+}
+
 func main() {
-	dir := "."
-	if len(os.Args) > 1 {
-		dir = os.Args[1]
+	backups := []Backup{
+		{"Local SSD", 0, 5, 100},
+		{"S3 Standard", 24, 60, 50},
+		{"S3 Cross-Region", 1, 30, 120},
+		{"Glacier", 1440, 480, 10},
 	}
-	var n int
-	filepath.Walk(dir, func(p string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() {
-			return nil
+	rpoTarget := 60
+	if len(os.Args) > 1 {
+		if v, err := strconv.Atoi(os.Args[1]); err == nil {
+			rpoTarget = v
 		}
-		if strings.HasPrefix(info.Name(), ".") {
-			return nil
+	}
+	fmt.Printf("Disaster Recovery Planner\n")
+	fmt.Printf("RPO Target: %d minutes\n\n", rpoTarget)
+	fmt.Printf("  %-20s %-8s %-8s %-10s\n", "Location", "RPO", "RTO", "Cost/mo")
+	fmt.Printf("  %-20s %-8s %-8s %-10s\n", "--------", "---", "---", "-------")
+	for _, b := range backups {
+		status := "OK"
+		if b.RPO > rpoTarget {
+			status = "EXCEEDS RPO"
 		}
-		n++
-		fmt.Println(p)
-		return nil
-	})
-	fmt.Printf("%d file(s)\n", n)
+		fmt.Printf("  %-20s %-8dm %-8dm $%-9.0f [%s]\n", b.Location, b.RPO, b.RTO, b.Cost, status)
+	}
 }
